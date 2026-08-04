@@ -1,0 +1,56 @@
+{
+  "_template": "Copy this file to adoptions/<project>/ledger/regression/REG-<MODULE>-<NNN>.json and fill in. Delete this _template field.",
+  "id": "REG-<MODULE>-001",
+  "title": "<short human-readable name>",
+  "module": "<module-name from qa-config.yml>",
+  "criticality": "medium",
+  "source_ticket": "<TICKET-ID>",
+  "created_at": "<ISO 8601 timestamp>",
+  "last_run": null,
+  "last_result": null,
+  "consecutive_passes": 0,
+
+  "preconditions": {
+    "user_role": "<role from domain pack>",
+    "user_state": "<plain English description of expected state>",
+    "fixture_user": "<email or id>",
+    "url": "<starting URL>"
+  },
+
+  "steps": [
+    {
+      "action": "navigate to <path>",
+      "verify": "<expected page state>",
+      "evidence": ["snapshot", "url-match"]
+    },
+    {
+      "action": "click button '<button text or testid>'",
+      "verify": "<modal opens / page transitions to X>",
+      "evidence": ["snapshot", "element-visible:<selector>"]
+    },
+    {
+      "action": "fill '<field name>' with '<value>'",
+      "verify": "<field shows value>",
+      "evidence": ["snapshot", "value-match"]
+    },
+    {
+      "action": "click button 'Submit'",
+      "verify": "<success state observed>",
+      "evidence": [
+        "snapshot",
+        "network:POST /<endpoint>:200",
+        "element-visible:.success-message"
+      ]
+    }
+  ],
+
+  "negative_signals": [
+    "console errors of severity >= warn",
+    "network 4xx or 5xx responses",
+    "<domain-specific bad signal, e.g. 'transaction marked as failed'>"
+  ],
+
+  "expected_runtime_minutes": 5,
+  "expected_token_cost_usd": 0.30,
+  "blocked_by_bug": null
+}

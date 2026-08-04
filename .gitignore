@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (in case we add tooling)
+node_modules/
+npm-debug.log
+.npm
+
+# Local secrets / configs
+.env
+.env.*
+!.env.example
+*.local
+
+# QA run output — every session lands in tests/qa-sessions/<kind>/<id>/.
+# Reports, screenshots, traces, runlog, meta — all transient per-run state.
+tests/qa-sessions/
+coverage/
+
+# Per-project adoption state (materialized by /qa-init, never committed)
+adoptions/
+
+# MCP server runtime artifacts (transient, contain whatever was browsed)
+.playwright-mcp/
+.mcp-state/
+.mcp-cache/
+*.mcp-snapshot
